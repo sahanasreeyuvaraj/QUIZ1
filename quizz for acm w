@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Simple Quiz</title>
+<style>
+        body { font-family: Arial, sans-serif; margin: 30px; background-color: #f9f9f9; }
+        .quiz-form { background: white; padding: 20px; border-radius: 8px; border: 1px solid #ccc; max-width: 600px; }
+        .question { margin-bottom: 20px; }
+        p { font-weight: bold; margin-bottom: 5px; }
+        label { display: block; margin: 5px 0; cursor: pointer; }
+        button { background: #4CAF50; color: white; padding: 10px 20px; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; }
+        #result { margin-top: 20px; font-size: 20px; font-weight: bold; color: blue; }
+</style>
+</head>
+<body>
+
+<div class="quiz-form">
+    <h1>My Simple Quiz</h1>
+    <form id="quiz">
+
+        <!-- Question 1 -->
+        <div class="question">
+            <p>1. What does "ACM" in ACM-W stand for?</p>
+            <label><input type="radio" name="q1" value="correct"> Association for Computing Machinery</label>
+            <label><input type="radio" name="q1" value="wrong"> Alliance for Computer Mentorship</label>
+            <label><input type="radio" name="q1" value="wrong"> American Council on Machine-learning</label>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="question">
+            <p>2. ACM-W is a committee within which larger organization?</p>
+            <label><input type="radio" name="q2" value="wrong"> IEEE</label>
+            <label><input type="radio" name="q2" value="correct"> ACM</label>
+            <label><input type="radio" name="q2" value="wrong"> W3C</label>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="question">
+            <p>3. What is ACM-W's core mission?</p>
+            <label><input type="radio" name="q3" value="wrong"> Selling certification exams</label>
+            <label><input type="radio" name="q3" value="correct"> Supporting and advocating for women in computing</label>
+            <label><input type="radio" name="q3" value="wrong"> Running data center infrastructure</label>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="question">
+            <p>4. Which annual event is one of the world's largest gatherings of women technologists?</p>
+            <label><input type="radio" name="q4" value="correct"> Grace Hopper Celebration</label>
+            <label><input type="radio" name="q4" value="wrong"> DEF CON</label>
+            <label><input type="radio" name="q4" value="wrong"> CES</label>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="question">
+            <p>5. Grace Hopper is known for pioneering work on:</p>
+            <label><input type="radio" name="q5" value="wrong"> The transistor</label>
+            <label><input type="radio" name="q5" value="correct"> Early compilers and the COBOL language</label>
+            <label><input type="radio" name="q5" value="wrong"> TCP/IP</label>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="question">
+            <p>6. Which of these is a typical ACM-W activity?</p>
+            <label><input type="radio" name="q6" value="correct"> Offering scholarships and travel grants</label>
+            <label><input type="radio" name="q6" value="wrong"> Issuing venture capital funding</label>
+            <label><input type="radio" name="q6" value="wrong"> Manufacturing laptops</label>
+        </div>
+
+        <!-- Question 7 -->
+        <div class="question">
+            <p>7. What does "AI" stand for?</p>
+            <label><input type="radio" name="q7" value="wrong"> Automated Interface</label>
+            <label><input type="radio" name="q7" value="correct"> Artificial Intelligence</label>
+            <label><input type="radio" name="q7" value="wrong"> Applied Informatics</label>
+        </div>
+
+        <!-- Question 8 -->
+        <div class="question">
+            <p>8. Machine Learning is best described as:</p>
+            <label><input type="radio" name="q8" value="wrong"> Hard-coding every rule by hand</label>
+            <label><input type="radio" name="q8" value="correct"> A system learning patterns from data</label>
+            <label><input type="radio" name="q8" value="wrong"> A faster way to store files</label>
+        </div>
+
+        <!-- Question 9 -->
+        <div class="question">
+            <p>9. A neural network's structure is loosely inspired by:</p>
+            <label><input type="radio" name="q9" value="wrong"> Electrical circuits in a power grid</label>
+            <label><input type="radio" name="q9" value="correct"> The human brain's neurons</label>
+            <label><input type="radio" name="q9" value="wrong"> Ocean currents</label>
+        </div>
+
+        <!-- Question 10 -->
+        <div class="question">
+            <p>10. Which of these is a common everyday example of AI?</p>
+            <label><input type="radio" name="q10" value="correct"> A spam filter sorting your inbox</label>
+            <label><input type="radio" name="q10" value="wrong"> A basic calculator app</label>
+            <label><input type="radio" name="q10" value="wrong"> A plain text file</label>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="button" onclick="checkScore()">Submit Answers</button>
+    </form>
+
+    <!-- Score Display -->
+    <div id="result"></div>
+</div>
+
+<script>
+function checkScore() {
+    let score = 0;
+
+    // Look at all 10 questions and check if the chosen value is "correct"
+    for (let i = 1; i <= 10; i++) {
+        let answer = document.querySelector('input[name="q' + i + '"]:checked');
+        if (answer && answer.value === "correct") {
+            score++;
+        }
+    }
+
+    // Show the score on the screen
+    document.getElementById("result").innerText = "You scored " + score + " out of 10!";
+}
+</script>
+
+</body>
+</html>
